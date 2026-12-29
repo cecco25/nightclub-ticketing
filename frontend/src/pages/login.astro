@@ -1,0 +1,141 @@
+---
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="it" data-theme="night">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>Login - Gestione Discoteca</title>
+  </head>
+  <body class="min-h-screen bg-base-200">
+    <div class="flex min-h-screen items-center justify-center">
+      <div class="w-full max-w-md">
+        <div class="card bg-base-100 shadow-xl">
+          <div class="card-body">
+            <h2 class="mb-6 card-title text-center text-2xl">Accedi</h2>
+
+            <div id="error" class="mb-4 alert hidden alert-error">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-6 w-6 shrink-0 stroke-current"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M10 14l-2-2m0 0l-2-2m2 2l2-2m-2 2l-2 2m2-2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+                ></path>
+              </svg>
+              <span id="errorText"></span>
+            </div>
+
+            <form id="loginForm" class="space-y-4">
+              <div class="form-control">
+                <label class="label">
+                  <span class="label-text">Username</span>
+                </label>
+                <input
+                  id="username"
+                  type="text"
+                  placeholder="admin"
+                  class="input-bordered input"
+                  required
+                  minlength="2"
+                />
+              </div>
+
+              <div class="form-control">
+                <label class="label">
+                  <span class="label-text">Password</span>
+                </label>
+                <input
+                  id="password"
+                  type="password"
+                  placeholder="••••••••"
+                  class="input-bordered input"
+                  required
+                  minlength="8"
+                />
+              </div>
+
+              <button id="submitBtn" type="submit" class="btn w-full btn-primary">
+                <span id="submitSpinner" class="loading hidden loading-sm loading-spinner"></span>
+                Login
+              </button>
+            </form>
+            <p class="mt-4 text-center text-sm text-base-content/60">
+              Non hai un account? <a href="/register" class="link link-primary">Registrati</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Only same-origin targets: rejects external sites and javascript: URLs.
+      function safeRedirect(): string | null {
+        const target = new URLSearchParams(window.location.search).get('redirect');
+        if (!target) return null;
+        try {
+          const url = new URL(target, window.location.origin);
+          return url.origin === window.location.origin ? url.href : null;
+        } catch {
+          return null;
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('loginForm');
+        const errorDiv = document.getElementById('error');
+        const errorText = document.getElementById('errorText');
+        const submitBtn = document.getElementById('submitBtn') as HTMLButtonElement | null;
+        const submitSpinner = document.getElementById('submitSpinner');
+
+        if (!form || !errorDiv || !errorText || !submitBtn) return;
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          errorDiv.classList.add('hidden');
+          submitBtn.disabled = true;
+          submitSpinner?.classList.remove('hidden');
+
+          try {
+            const username = (document.getElementById('username') as HTMLInputElement).value;
+            const password = (document.getElementById('password') as HTMLInputElement).value;
+
+            const response = await fetch('/auth/login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ username, password }),
+            });
+
+            if (!response.ok) {
+              const text = await response.text();
+              let message = `Login failed (${response.status})`;
+              try {
+                message = JSON.parse(text).message || message;
+              } catch {
+                /* not JSON */
+              }
+              throw new Error(message);
+            }
+
+            const { role } = await response.json();
+            window.location.href = safeRedirect() ?? (role === 'ADMIN' ? '/admin' : '/');
+          } catch (err) {
+            errorText.textContent = err instanceof Error ? err.message : 'Accesso negato';
+            errorDiv.classList.remove('hidden');
+            submitBtn.disabled = false;
+            submitSpinner?.classList.add('hidden');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

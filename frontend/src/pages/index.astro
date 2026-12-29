@@ -1,0 +1,64 @@
+---
+import PublicLayout from '@/layouts/PublicLayout.astro';
+import type { EventResponse } from '@/types';
+import { apiFetch } from '@/utils/api';
+
+let events: EventResponse[] = [];
+try {
+  const res = await apiFetch('/api/events');
+  if (res.ok) {
+    const allEvents: EventResponse[] = await res.json();
+    const now = new Date();
+    events = allEvents.filter(
+      (ev) => !ev.publicationDate || new Date(ev.publicationDate) <= now
+    );
+  }
+} catch {}
+---
+
+<PublicLayout title="Home">
+  <section class="mb-8">
+    <h1 class="mb-2 text-3xl font-bold">Prossimi eventi</h1>
+  </section>
+
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {
+      events.map((ev: EventResponse) => (
+        <a
+          href={`/events/${ev.id}`}
+          class="card cursor-pointer bg-base-100 shadow-xl transition-shadow hover:shadow-2xl"
+        >
+          {ev.imageUrl && (
+            <figure>
+              <img src={ev.imageUrl} alt={ev.name} class="h-48 w-full object-cover" />
+            </figure>
+          )}
+          <div class="card-body">
+            <h2 class="card-title">{ev.name}</h2>
+            <p class="text-sm text-base-content/60">
+              {new Date(ev.date).toLocaleDateString('it-IT', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+              })}
+            </p>
+            {ev.description && (
+              <p class="line-clamp-2 text-sm text-base-content/70">{ev.description}</p>
+            )}
+            <div class="mt-2 card-actions justify-end">
+              <span class="btn btn-sm btn-primary">Scopri →</span>
+            </div>
+          </div>
+        </a>
+      ))
+    }
+    {
+      events.length === 0 && (
+        <div class="col-span-full py-20 text-center text-base-content/50">
+          Nessun evento disponibile.
+        </div>
+      )
+    }
+  </div>
+</PublicLayout>

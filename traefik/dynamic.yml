@@ -1,0 +1,27 @@
+http:
+  routers:
+    backend:
+      rule: "PathPrefix(`/api`)"
+      service: backend-svc
+      entryPoints:
+        - websecure
+      tls: {}
+
+    frontend:
+      rule: "PathPrefix(`/`)"
+      service: frontend-svc
+      entryPoints:
+        - websecure
+      tls: {}
+      priority: 1
+
+  services:
+    backend-svc:
+      loadBalancer:
+        servers:
+          - url: "http://backend:9090"
+
+    frontend-svc:
+      loadBalancer:
+        servers:
+          - url: "http://frontend:4321"

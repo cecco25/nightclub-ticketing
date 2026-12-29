@@ -1,0 +1,54 @@
+---
+import PublicLayout from '@/layouts/PublicLayout.astro';
+import { isTokenExpired } from '@/utils/auth';
+import { apiFetch } from '@/utils/api';
+
+const sessionId = Astro.url.searchParams.get('session_id');
+let confirmed = false;
+
+if (sessionId) {
+  const token = Astro.cookies.get('token')?.value;
+  const valid = token && !isTokenExpired(token);
+
+  try {
+    const res = await apiFetch(`/api/purchases/checkout/confirm/${sessionId}`, {
+      method: 'POST',
+      headers: valid ? { Authorization: `Bearer ${token}` } : {},
+    });
+    confirmed = res.ok || res.status === 204;
+  } catch {}
+}
+---
+
+<PublicLayout title="Pagamento completato">
+  <div class="mx-auto max-w-lg py-20 text-center">
+    {
+      confirmed ? (
+        <>
+          <div class="mb-6 text-6xl">🎉</div>
+          <h1 class="mb-4 text-3xl font-bold">Acquisto confermato!</h1>
+          <p class="mb-8 text-base-content/60">
+            Il tuo biglietto è stato acquistato con successo. A presto alla prossima serata!
+          </p>
+          <div class="flex justify-center gap-3">
+            <a href="/dashboard" class="btn btn-primary">
+              I miei acquisti
+            </a>
+            <a href="/" class="btn btn-outline">
+              Torna alla home
+            </a>
+          </div>
+        </>
+      ) : (
+        <>
+          <div class="mb-6 text-6xl">⚠️</div>
+          <h1 class="mb-4 text-3xl font-bold">Ops, qualcosa è andato storto</h1>
+          <p class="mb-8 text-base-content/60">Non è stato possibile confermare il pagamento.</p>
+          <a href="/" class="btn btn-outline">
+            Torna alla home
+          </a>
+        </>
+      )
+    }
+  </div>
+</PublicLayout>

@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+@plugin 'daisyui' {
+  themes: night;
+}
+
+@layer base {
+  :root {
+    --color-primary: oklch(65% 0.28 300);
+    --color-primary-content: oklch(98% 0.01 300);
+  }
+}
+
+@layer utilities {
+  .toast-enter-active,
+  .toast-leave-active {
+    transition: all 0.3s ease;
+  }
+
+  .toast-enter-from,
+  .toast-leave-to {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+
+  .toast-move {
+    transition: transform 0.3s ease;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "gestione-discoteca",
+  "private": true,
+  "scripts": {
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "cd backend && ./mvnw spring-boot:run",
+    "dev:backend:clean": "cd backend && ./mvnw clean spring-boot:run",
+    "backend:clean": "cd backend && ./mvnw clean",
+    "db:up": "docker compose --env-file ./backend/.env up -d postgres",
+    "db:down": "docker compose --env-file ./backend/.env stop postgres",
+    "docker:build": "docker compose --env-file ./backend/.env build",
+    "docker:up": "docker compose --env-file ./backend/.env up -d --build",
+    "docker:down": "docker compose --env-file ./backend/.env down",
+    "docker:logs": "docker compose --env-file ./backend/.env logs -f",
+    "docker:images": "docker compose --env-file ./backend/.env images",
+    "mq:up": "docker compose --env-file ./backend/.env up -d rabbitmq",
+    "mq:down": "docker compose --env-file ./backend/.env stop rabbitmq",
+    "mq:logs": "docker compose --env-file ./backend/.env logs -f rabbitmq"
+  },
+  "devDependencies": {}
+}

@@ -1,0 +1,8 @@
+---
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import DashboardPage from '@/components/admin/DashboardPage.vue';
+---
+
+<AdminLayout title="Dashboard">
+  <DashboardPage client:only="vue" />
+</AdminLayout>

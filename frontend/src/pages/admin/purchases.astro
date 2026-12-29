@@ -1,0 +1,8 @@
+---
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import PurchasesPage from '@/components/admin/PurchasesPage.vue';
+---
+
+<AdminLayout title="Purchases">
+  <PurchasesPage client:only="vue" />
+</AdminLayout>

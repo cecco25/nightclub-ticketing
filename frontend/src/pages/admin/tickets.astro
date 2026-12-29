@@ -1,0 +1,8 @@
+---
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import TicketingPage from '@/components/admin/TicketingPage.vue';
+---
+
+<AdminLayout title="Tickets">
+  <TicketingPage client:only="vue" />
+</AdminLayout>

@@ -1,0 +1,8 @@
+---
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import QrScannerPage from '@/components/admin/QrScannerPage.vue';
+---
+
+<AdminLayout title="Scanner QR">
+  <QrScannerPage client:only="vue" />
+</AdminLayout>

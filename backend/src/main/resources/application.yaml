@@ -1,0 +1,48 @@
+server:
+    port: 9090
+
+spring:
+    application:
+        name: nightclub
+        url: ${APP_URL:http://localhost:4321}
+
+    sql:
+        init:
+            mode: always
+
+    jpa:
+        # Ensure that Hibernate generates the schema based on the entities
+        defer-datasource-initialization: true
+
+    config:
+        import: optional:file:.env[.properties]
+
+    datasource:
+        url: ${DB_URL}
+        username: ${DB_USERNAME}
+        password: ${DB_PASSWORD}
+        driver-class-name: ${DB_DRIVER_CLASS_NAME:org.postgresql.Driver}
+
+    rabbitmq:
+        host: ${RABBITMQ_HOST:localhost}
+        port: ${RABBITMQ_PORT:5672}
+        username: ${RABBITMQ_USERNAME:guest}
+        password: ${RABBITMQ_PASSWORD:guest}
+
+nightclub:
+    rabbitmq:
+        exchange: nightclub.events
+        queues:
+            purchase-confirmed: purchase.confirmed
+            ticket-validated: ticket.validated
+        routing-keys:
+            purchase-confirmed: purchase.confirmed
+            ticket-validated: ticket.validated
+
+jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: ${JWT_EXPIRATION_MS:3600000}
+
+stripe:
+    api-key: ${STRIPE_API_KEY}
+    webhook-secret: ${STRIPE_WEBHOOK_SECRET}

@@ -1,0 +1,28 @@
+---
+import PublicLayout from '@/layouts/PublicLayout.astro';
+import { isTokenExpired } from '@/utils/auth';
+import { apiFetch } from '@/utils/api';
+
+const sessionId = Astro.url.searchParams.get('session_id');
+
+if (sessionId) {
+  const token = Astro.cookies.get('token')?.value;
+  const valid = token && !isTokenExpired(token);
+
+  try {
+    await apiFetch(`/api/purchases/checkout/cancel/${sessionId}`, {
+      method: 'POST',
+      headers: valid ? { Authorization: `Bearer ${token}` } : {},
+    });
+  } catch {}
+}
+---
+
+<PublicLayout title="Pagamento annullato">
+  <div class="mx-auto max-w-lg py-20 text-center">
+    <div class="mb-6 text-6xl">❌</div>
+    <h1 class="mb-4 text-3xl font-bold">Pagamento annullato</h1>
+    <p class="mb-8 text-base-content/60">Hai annullato il pagamento. Puoi riprovare quando vuoi.</p>
+    <a href="/" class="btn btn-outline">Torna agli eventi</a>
+  </div>
+</PublicLayout>

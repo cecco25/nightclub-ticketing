@@ -1,0 +1,127 @@
+---
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="it" data-theme="night">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>Registrati — Discoteca</title>
+  </head>
+  <body class="flex min-h-screen items-center justify-center bg-base-200 p-4">
+    <div class="card w-full max-w-md bg-base-100 shadow-xl">
+      <div class="card-body">
+        <h2 class="mb-4 card-title text-2xl">Crea account</h2>
+
+        <div id="error" class="mb-4 alert hidden alert-error">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6 shrink-0 stroke-current"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M10 14l-2-2m0 0l-2-2m2 2l2-2m-2 2l-2 2m2-2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+            ></path>
+          </svg>
+          <span id="errorText"></span>
+        </div>
+
+        <form id="registerForm" class="space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="form-control">
+              <label class="label"><span class="label-text">Nome</span></label>
+              <input id="name" type="text" class="input-bordered input" required minlength="2" />
+            </div>
+            <div class="form-control">
+              <label class="label"><span class="label-text">Cognome</span></label>
+              <input id="surname" type="text" class="input-bordered input" required minlength="2" />
+            </div>
+          </div>
+          <div class="form-control">
+            <label class="label"><span class="label-text">Username</span></label>
+            <input id="username" type="text" class="input-bordered input" required minlength="2" />
+          </div>
+          <div class="form-control">
+            <label class="label"><span class="label-text">Email</span></label>
+            <input id="email" type="email" class="input-bordered input" required />
+          </div>
+          <div class="form-control">
+            <label class="label"><span class="label-text">Password</span></label>
+            <input
+              id="password"
+              type="password"
+              class="input-bordered input"
+              required
+              minlength="8"
+            />
+          </div>
+          <button id="submitBtn" type="submit" class="btn mt-2 w-full btn-primary">
+            <span id="submitSpinner" class="loading hidden loading-sm loading-spinner"></span>
+            Crea account
+          </button>
+        </form>
+
+        <p class="mt-4 text-center text-sm text-base-content/60">
+          Hai già un account? <a href="/login" class="link link-primary">Accedi</a>
+        </p>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('registerForm');
+        const errorDiv = document.getElementById('error');
+        const errorText = document.getElementById('errorText');
+        const submitBtn = document.getElementById('submitBtn') as HTMLButtonElement | null;
+        const submitSpinner = document.getElementById('submitSpinner');
+
+        if (!form || !errorDiv || !errorText || !submitBtn) return;
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          errorDiv.classList.add('hidden');
+          submitBtn.disabled = true;
+          submitSpinner?.classList.remove('hidden');
+
+          try {
+            const res = await fetch('/auth/register', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                name: (document.getElementById('name') as HTMLInputElement).value,
+                surname: (document.getElementById('surname') as HTMLInputElement).value,
+                username: (document.getElementById('username') as HTMLInputElement).value,
+                email: (document.getElementById('email') as HTMLInputElement).value,
+                password: (document.getElementById('password') as HTMLInputElement).value,
+              }),
+            });
+
+            if (!res.ok) {
+              const text = await res.text();
+              let message = `Registrazione fallita (${res.status})`;
+              try {
+                message = JSON.parse(text).message || message;
+              } catch {}
+              throw new Error(message);
+            }
+
+            window.location.href = '/login';
+          } catch (err) {
+            errorText.textContent =
+              err instanceof Error ? err.message : 'Errore durante la registrazione';
+            errorDiv.classList.remove('hidden');
+            submitBtn.disabled = false;
+            submitSpinner?.classList.add('hidden');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

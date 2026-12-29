@@ -1,0 +1,50 @@
+---
+import PublicLayout from '@/layouts/PublicLayout.astro';
+import EventTickets from '@/components/EventTickets.vue';
+import type { EventResponse, TicketResponse } from '@/types';
+import { isTokenExpired } from '@/utils/auth';
+import { formatDateTime } from '@/utils/formatters';
+import { apiFetch } from '@/utils/api';
+
+const { id } = Astro.params;
+const token = Astro.cookies.get('token')?.value;
+
+let event!: EventResponse;
+let tickets: TicketResponse[] = [];
+
+try {
+  const [evRes, tkRes] = await Promise.all([
+    apiFetch(`/api/events/${id}`),
+    apiFetch(`/api/tickets?eventId=${id}`),
+  ]);
+  if (!evRes.ok) return Astro.redirect('/');
+  event = await evRes.json();
+  if (tkRes.ok) tickets = await tkRes.json();
+} catch {
+  return Astro.redirect('/');
+}
+
+const isAuthed = !!(token && !isTokenExpired(token));
+---
+
+<PublicLayout title={event.name}>
+  <div class="mx-auto max-w-4xl">
+    {
+      event.imageUrl && (
+        <img
+          src={event.imageUrl}
+          alt={event.name}
+          class="mb-6 h-64 w-full rounded-2xl object-cover"
+        />
+      )
+    }
+    <h1 class="mb-2 text-3xl font-bold">{event.name}</h1>
+    <p class="mb-4 text-base-content/60">
+      {formatDateTime(event.date)}
+    </p>
+    {event.description && <p class="mb-8 text-base-content/80">{event.description}</p>}
+
+    <div class="divider mb-8">Biglietti</div>
+    <EventTickets client:load {tickets} eventId={String(id)} {isAuthed} />
+  </div>
+</PublicLayout>

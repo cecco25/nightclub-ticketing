@@ -1,0 +1,8 @@
+---
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import EventsPage from '@/components/admin/EventsPage.vue';
+---
+
+<AdminLayout title="Events">
+  <EventsPage client:only="vue" />
+</AdminLayout>

@@ -1,0 +1,44 @@
+{
+  "name": "frontend",
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "https": "node scripts/https.js",
+    "dev": "npm run https && astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "fmt": "prettier --write \".\"",
+    "fmt:check": "prettier --check \".\""
+  },
+  "dependencies": {
+    "@astrojs/node": "^10.0.6",
+    "@astrojs/vue": "^6.0.1",
+    "@phosphor-icons/vue": "^2.2.1",
+    "@tailwindcss/vite": "^4.2.4",
+    "@zxing/browser": "^0.2.0",
+    "astro": "^6.1.10",
+    "daisyui": "^5.5.19",
+    "tailwindcss": "^4.2.4",
+    "vue": "^3.5.33"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^25.9.1",
+    "eslint": "^10.4.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-astro": "^1.7.0",
+    "eslint-plugin-vue": "^10.9.1",
+    "globals": "^17.6.0",
+    "node-forge": "^1.4.0",
+    "prettier": "^3.8.3",
+    "prettier-plugin-astro": "^0.14.1",
+    "prettier-plugin-tailwindcss": "^0.8.0",
+    "typescript-eslint": "^8.59.3"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
