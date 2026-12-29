@@ -37,11 +37,9 @@ You need Docker, Node.js (for the `npm` scripts) and a free [Stripe](https://das
 
 2. Fill in these values in `backend/.env`:
 
-   | Variable | Value |
-   | --- | --- |
-   | `JWT_SECRET` | The output of `openssl rand -base64 32`. The backend won't start without it. |
-   | `STRIPE_API_KEY` | Your test secret key (`sk_test_...`) from the [Stripe dashboard](https://dashboard.stripe.com/test/apikeys). |
-   | `STRIPE_WEBHOOK_SECRET` | Optional. Leave it empty to run locally: webhooks are then refused, and the payment is checked when the customer returns from Stripe. |
+   - `JWT_SECRET`: the output of `openssl rand -base64 32`. The backend won't start without it.
+   - `STRIPE_API_KEY`: your test secret key (`sk_test_...`) from the [Stripe dashboard](https://dashboard.stripe.com/test/apikeys).
+   - `STRIPE_WEBHOOK_SECRET`: optional. Leave it empty to run locally: webhooks are then refused, and the payment is checked when the customer returns from Stripe.
 
 3. Build and start everything:
 
