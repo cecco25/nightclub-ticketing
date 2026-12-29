@@ -66,3 +66,9 @@ The RabbitMQ dashboard is at `http://localhost:15672` (`guest` / `guest`), reach
 
 > [!WARNING]
 > This is a demo, so don't deploy it as is. The accounts above are public, and the backend deletes and recreates all data every time it starts.
+
+## Authors
+
+| <a href="https://github.com/cecco25"><img src="https://github.com/cecco25.png" width="100" alt="cecco25"></a> | <a href="https://github.com/francescopausellii"><img src="https://github.com/francescopausellii.png" width="100" alt="francescopausellii"></a> |
+| :---: | :---: |
+| [Michael Cecchini](https://github.com/cecco25) | [Francesco Pauselli](https://github.com/francescopausellii) |
