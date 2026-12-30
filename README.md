@@ -2,7 +2,7 @@
 
 A web app for running a nightclub: customers buy event tickets online, and staff scan a QR code at the door.
 
-Michael Cecchini and Francesco Pauselli built it for the Parallel and Distributed Systems course (2025/2026). The user interface is in Italian.
+Michael Cecchini and Francesco Pauselli built it for the Parallel and Distributed Systems course (2025/2026) at the University of Perugia. The user interface is in Italian.
 
 ## What it does
 
@@ -66,6 +66,8 @@ The RabbitMQ dashboard is at `http://localhost:15672` (`guest` / `guest`), reach
 
 > [!WARNING]
 > This is a demo, so don't deploy it as is. The accounts above are public, and the backend deletes and recreates all data every time it starts.
+
+The QR code contains only a random code, which the backend looks up in the database. It isn't signed or encrypted because it holds no data to protect.
 
 ## Authors
 
